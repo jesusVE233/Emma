@@ -202,24 +202,25 @@ body{position:relative}
 .church-art{background:radial-gradient(circle at 50% 18%,rgba(255,250,240,.88),rgba(232,222,202,.72) 42%,rgba(214,196,169,.5) 100%),linear-gradient(180deg,#f8f1e4 0%,#e4d3bc 100%)}
 .church-art:before{width:260px;height:260px;top:42px;left:50%;transform:translateX(-50%);background:radial-gradient(circle,rgba(255,255,255,.52),rgba(255,255,255,0) 68%)}
 .church-art:after{width:140%;height:170px;left:-20%;bottom:-70px;background:radial-gradient(circle at 50% 0,rgba(188,160,125,.46),rgba(188,160,125,0) 68%)}
-.hall-art{background:radial-gradient(circle at 50% 16%,rgba(255,250,240,.26),rgba(255,255,255,0) 38%),linear-gradient(180deg,#7d8560 0%,#6e7655 45%,#556048 100%)}
-.hall-art:before{width:280px;height:280px;top:34px;left:50%;transform:translateX(-50%);background:radial-gradient(circle,rgba(255,248,231,.18),rgba(255,248,231,0) 68%)}
-.hall-art:after{width:150%;height:190px;left:-25%;bottom:-90px;background:radial-gradient(circle at 50% 0,rgba(36,45,28,.3),rgba(36,45,28,0) 68%)}
+.hall-art{background:radial-gradient(circle at 50% 18%,rgba(255,255,255,.26),rgba(255,255,255,0) 42%),linear-gradient(180deg,#ede5d5 0%,#e5dbc8 100%)}
+.hall-art:before{width:280px;height:280px;top:36px;left:50%;transform:translateX(-50%);background:radial-gradient(circle,rgba(255,255,255,.28),rgba(255,255,255,0) 70%)}
+.hall-art:after{width:140%;height:165px;left:-20%;bottom:-76px;background:radial-gradient(circle at 50% 0,rgba(170,151,124,.18),rgba(170,151,124,0) 68%)}
 .venue-art svg{position:relative;z-index:1;display:block;width:min(100%,560px);height:auto}
 .venue-art .sky{fill:none;stroke:rgba(124,82,65,.14);stroke-width:2}
 .venue-art .ground{fill:rgba(111,86,67,.08)}
 .church-art .line,.church-art .detail{fill:none;stroke:#7a493a;stroke-linecap:round;stroke-linejoin:round}
 .church-art .line{stroke-width:3.2}
 .church-art .detail{stroke-width:2.2;opacity:.95}
-.hall-art .line,.hall-art .detail{fill:none;stroke:#fff4e2;stroke-linecap:round;stroke-linejoin:round}
-.hall-art .line{stroke-width:3.2}
-.hall-art .detail{stroke-width:2.2;opacity:.96}
+.hall-art .line,.hall-art .detail{fill:none;stroke:#7a493a;stroke-linecap:round;stroke-linejoin:round}
+.hall-art .line{stroke-width:3}
+.hall-art .detail{stroke-width:2;opacity:.96}
 .venue-art .fill-accent{fill:rgba(122,73,58,.08)}
-.hall-art .fill-accent{fill:rgba(255,248,231,.08)}
+.hall-art .fill-accent{fill:rgba(122,73,58,.06)}
 .cerov,.salov{padding-bottom:1rem}
 .cerov h3,.salov h3{font-size:1.7rem}
 .cerov p,.salov p{margin:.2rem 0}
 .cerov .big,.salov .big{font-family:"Cinzel",serif;font-size:1.3rem;letter-spacing:.06em;font-weight:600}
+.venue-art .outline-soft{fill:none;stroke:rgba(122,73,58,.10);stroke-width:2}.church-art .outline-soft{stroke:rgba(122,73,58,.10)}.hall-art .outline-soft{stroke:rgba(122,73,58,.10)}
 .cerph{background:#e8deca}
 .cerov{padding-bottom:1rem}
 .cerov h3{color:#6b342d;text-shadow:0 1px 8px rgba(255,255,255,.7)}
@@ -227,7 +228,7 @@ body{position:relative}
 .cerov .big{font-family:"Cinzel",serif;font-size:1.3rem;letter-spacing:.06em;font-weight:600}
 .cerov small{display:block;font-size:1rem;opacity:.9}
 .cerov .btn.map{margin-top:.9rem}
-.salph{background:#6e7352}
+.salph{background:#e8deca}
 .salov{--ink:#fff;--silver:#fff;color:#fff;padding-bottom:1rem}
 .salov h3{color:#fff;text-shadow:0 2px 10px rgba(50,39,29,.55)}
 .salov p{margin:.15rem 0;text-shadow:0 1px 6px rgba(50,39,29,.5)}
@@ -275,7 +276,7 @@ h2,h3,.firma{color:#713a31;text-shadow:none}h2{font-size:clamp(2.5rem,8vw,3.1rem
 .sep:before{background:linear-gradient(90deg,transparent,#bba77b)}.sep:after{background:linear-gradient(90deg,#bba77b,transparent)}
 .arch,.cdph,.pair div,.cd div,.cd div:nth-child(even){border:1px solid #b7a68b;box-shadow:0 8px 26px rgba(79,64,43,.09)}
 .arch{background:linear-gradient(170deg,#fbf5e9db,#eee3d0c7)}.cdph{background:#e8deca;border-radius:180px 180px 18px 18px}.cdov{--ink:#49332e;--silver:#713a31;color:#49332e;padding-top:2.65rem}.cdov h2,.cerov h3{color:#713a31;text-shadow:none}.cdov .cd div{background:#fff8ebd9}.cdov .cd p{color:#713a31}.cdph img{filter:saturate(.65) sepia(.12);mask-image:linear-gradient(180deg,transparent 0,#000 18%);-webkit-mask-image:linear-gradient(180deg,transparent 0,#000 18%)}
-.salov{--ink:#fff8e9;--silver:#fff8e9;color:#fff8e9}.salph{background:#62694b}.salov h3{color:#fff8e9;text-shadow:none}.salov p,.salov small{text-shadow:none}.salov svg.ic{stroke:#fff8e9;filter:none}
+.salov{--ink:#6b342d;--silver:#8a6a58;color:#6b342d}.salph{background:#e8deca}.salov h3{color:#6b342d;text-shadow:none}.salov p,.salov small{text-shadow:none;color:#4b3a31}.salov svg.ic{stroke:#7a493a;filter:none}
 .btn.map,.btn.map:hover,.btn.map:focus-visible{background:#d8d8b9;border-color:#8b9066;color:#3e432e}.btn.solid{background:linear-gradient(135deg,#713a31,#985e4e);border-color:#713a31;color:#fff8e9;text-shadow:none;box-shadow:0 4px 15px #74382e25}.btn:focus-visible{outline:2px solid #84513b;outline-offset:3px}
 .rsv .rt{background:none;-webkit-text-fill-color:currentColor;color:#713a31;animation:none}.rsv .swatch{background:radial-gradient(circle at 32% 28%,#e3f5ff,#6cc3f2 55%,#3fa6e0)}
 #mus{background:#f9f1e2;border-color:#a99b76;color:#713a31;box-shadow:0 3px 12px #44332220}
@@ -319,6 +320,19 @@ body.started #flight{opacity:1}
 .floater .flutter{transform-origin:center}.floater svg{overflow:visible}
 @media(prefers-reduced-motion:reduce){.rsv .swatch{animation:none}}
 
+
+/* Fotografías de los dibujos aprobados, sin alterar el resto de la plantilla. */
+.cdph.cerph,.cdph.salph{background:#fef4ea;}
+.cdph.cerph .venue-art,.cdph.salph .venue-art{order:0;min-height:0;padding:2.1rem 1rem .15rem;background:none;display:flex;justify-content:center;align-items:center;}
+.cdph.cerph .venue-art::before,.cdph.cerph .venue-art::after,.cdph.salph .venue-art::before,.cdph.salph .venue-art::after{display:none;}
+.cdph .venue-art img{order:0;display:block;margin:0;height:auto;filter:none;mask-image:none;-webkit-mask-image:none;}
+.cdph .church-art img{width:min(68%,235px);}
+.cdph .hall-art img{width:min(100%,355px);}
+.cdph .cerov,.cdph .salov{padding:0 .85rem 1.8rem;--ink:#49332e;--silver:#713a31;color:#49332e;}
+.cdph .cerov h3,.cdph .salov h3{color:#713a31;text-shadow:none;}
+.cdph .cerov .big,.cdph .salov .big{color:#713a31;}
+.cdph .salov .sep:before{background:linear-gradient(90deg,transparent,#b7a68b);}
+.cdph .salov .sep:after{background:linear-gradient(90deg,#b7a68b,transparent);}
 </style>
 </head>
 <body>
@@ -411,8 +425,10 @@ body.started #flight{opacity:1}
 
   <section>
     <figure class="cdph cerph" data-a="up">
+      <div class="venue-art church-art">
+        <img src="./cristo-rey-separado.png" width="673" height="678" alt="Ilustración del monumento a Cristo Rey" loading="lazy" decoding="async">
+      </div>
       <figcaption class="cdov cerov">
-        <svg class="ic" viewBox="0 0 64 56" aria-hidden="true"><path d="M14 44h36M18 44V18l14-8 14 8v26M23 44V28h18v16M28 19h8M45 14v8M19 14v8"/></svg>
         <h3>Ceremonia religiosa</h3>
         <div class="sep"><svg class="sp" aria-hidden="true"><use href="#sp"/></svg></div>
         <p>Parroquia Cristo Rey</p>
@@ -420,32 +436,13 @@ body.started #flight{opacity:1}
         <p class="big">4:00 p. m.</p>
         <a class="btn map" target="_blank" rel="noopener" href="https://www.google.com/maps/search/?api=1&query=Parroquia+Cristo+Rey+Los+Alamos+Tijuana">Ver ubicación</a>
       </figcaption>
-      <div class="venue-art church-art" aria-hidden="true">
-        <svg viewBox="0 0 640 360" role="presentation">
-          <path class="sky" d="M78 86c38-42 89-63 154-63 55 0 96 10 143 40 52-34 100-47 167-43"/>
-          <path class="sky" d="M91 111c24-16 52-23 91-23 30 0 58 5 88 16 45-18 88-23 139-16 22 3 43 8 64 16"/>
-          <ellipse class="ground" cx="320" cy="330" rx="228" ry="22"/>
-          <path class="line" d="M320 50v164"/>
-          <path class="line" d="M270 105c16 22 33 32 50 32s34-10 50-32"/>
-          <path class="line" d="M320 66c-10 10-32 15-67 17"/>
-          <path class="line" d="M320 66c10 10 32 15 67 17"/>
-          <path class="detail" d="M312 40h16"/>
-          <path class="detail" d="M316 156v32M324 156v32"/>
-          <path class="line" d="M258 239h124"/>
-          <path class="line" d="M278 239v-36h84v36"/>
-          <path class="line" d="M241 263h158"/>
-          <path class="detail" d="M320 211v-18M312 202h16"/>
-          <path class="detail" d="M294 239v-14c0-10 11-18 26-18s26 8 26 18v14"/>
-          <path class="detail" d="M278 239h84"/>
-          <path class="detail" d="M286 263c11-8 22-12 34-12s23 4 34 12"/>
-          <path class="detail" d="M202 278h236"/>
-        </svg>
-      </div>
     </figure>
 
     <figure class="cdph salph" data-a="up">
+      <div class="venue-art hall-art">
+        <img src="./hacienda-separada.png" width="1027" height="637" alt="Ilustración de Hacienda Santa Mónica con fuente y palmeras" loading="lazy" decoding="async">
+      </div>
       <figcaption class="cdov salov">
-        <svg class="ic" viewBox="0 0 64 56" aria-hidden="true"><path d="M14 8h14l-2 16a5 5 0 0 1-10 0zM21 29v18M15 47h12M36 8h14l-2 16a5 5 0 0 1-10 0zM43 29v18M37 47h12"/></svg>
         <h3>Recepción</h3>
         <div class="sep"><svg class="sp" aria-hidden="true"><use href="#sp"/></svg></div>
         <p><strong>Hacienda Santa Mónica</strong></p>
@@ -453,31 +450,6 @@ body.started #flight{opacity:1}
         <p class="big">8:00 p. m.</p>
         <a class="btn map" target="_blank" rel="noopener" href="https://maps.app.goo.gl/sgkAZW3aweTjcu8ZA?g_st=aw">Ver ubicación</a>
       </figcaption>
-      <div class="venue-art hall-art" aria-hidden="true">
-        <svg viewBox="0 0 640 360" role="presentation">
-          <ellipse class="ground fill-accent" cx="320" cy="330" rx="238" ry="24"/>
-          <path class="line" d="M126 280h388"/>
-          <path class="line" d="M176 280V150h288v130"/>
-          <path class="line" d="M176 150h288"/>
-          <path class="line" d="M224 150v130M320 150v130M416 150v130"/>
-          <path class="line" d="M192 280v-96c0-19 15-34 34-34h0c19 0 34 15 34 34v96"/>
-          <path class="line" d="M288 280v-96c0-19 15-34 34-34h0c19 0 34 15 34 34v96"/>
-          <path class="line" d="M384 280v-96c0-19 15-34 34-34h0c19 0 34 15 34 34v96"/>
-          <path class="line" d="M320 214c18 0 32 14 32 32v34h-64v-34c0-18 14-32 32-32z"/>
-          <path class="line" d="M296 248h48"/>
-          <path class="line" d="M320 206v-34"/>
-          <path class="detail" d="M308 172h24"/>
-          <path class="line" d="M265 308c17-17 35-25 55-25s38 8 55 25"/>
-          <path class="line" d="M95 300c24-12 32-34 32-64V120"/>
-          <path class="detail" d="M127 120c-9 10-18 20-30 27"/>
-          <path class="detail" d="M127 120c9 10 18 20 30 27"/>
-          <path class="detail" d="M127 120c0-10 9-19 20-25"/>
-          <path class="line" d="M545 300c-24-12-32-34-32-64V120"/>
-          <path class="detail" d="M513 120c9 10 18 20 30 27"/>
-          <path class="detail" d="M513 120c-9 10-18 20-30 27"/>
-          <path class="detail" d="M513 120c0-10-9-19-20-25"/>
-        </svg>
-      </div>
     </figure>
 
     <div class="arch">
