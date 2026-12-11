@@ -447,6 +447,63 @@ body.started #flight{opacity:1}
 @media(max-height:700px){#emma-calendar-modal .calendar-panel{padding:16px}#emma-calendar-modal .calendar-date{font-size:2.7rem}#emma-calendar-modal .calendar-day{aspect-ratio:1.3}}
 @media(prefers-reduced-motion:reduce){#emma-calendar-modal *, .cdsec .countdown-panel.revealed .cd>div{animation:none!important;transition:none!important}}
 
+
+/* Ajustes finales: únicamente familia, ubicaciones y calendario. */
+.cdph.cerph,.cdph.salph{background:#fef4ea;isolation:isolate}
+.cdph.cerph .venue-art,.cdph.salph .venue-art{padding:2.8rem 1.15rem .25rem;overflow:visible;background:transparent}
+.cdph .venue-art img{mix-blend-mode:normal!important;filter:none!important;margin:0!important;object-fit:contain;max-width:100%;height:auto;opacity:1;mask-image:radial-gradient(ellipse closest-side,#000 86%,#000 92%,transparent 100%);-webkit-mask-image:radial-gradient(ellipse closest-side,#000 86%,#000 92%,transparent 100%)}
+.cdph .church-art img{width:min(62%,230px)}
+.cdph .hall-art img{width:min(100%,350px)}
+/* A rectangular feather, not an ellipse: keeps the palms and edges of the drawings. */
+.cdph .venue-art img{mask-image:linear-gradient(to right,transparent,#000 5%,#000 95%,transparent),linear-gradient(to bottom,transparent,#000 5%,#000 95%,transparent);mask-composite:intersect;-webkit-mask-image:linear-gradient(to right,transparent,#000 5%,#000 95%,transparent),linear-gradient(to bottom,transparent,#000 5%,#000 95%,transparent);-webkit-mask-composite:source-in}
+.cdph .cerov,.cdph .salov{padding-top:.35rem;padding-bottom:1.6rem}
+.family-card.family-godparents{padding:2.25rem 1.15rem 2.05rem}
+.family-card.family-godparents .family-floral{width:100px;height:44px;top:-7px;left:-14px;opacity:.65;transform:rotate(-32deg)}
+.family-card.family-godparents .family-floral.corner-bottom{top:auto;left:auto;bottom:-7px;right:-14px;transform:rotate(148deg)}
+.family-card.family-godparents h3{position:relative;z-index:1;margin-bottom:1rem}
+.family-card.family-godparents .family-name{position:relative;z-index:1}
+/* Calendario amplio dentro de la página: sin modal, partículas ni flash. */
+.cdsec .cdov.calendar-running{padding:2.6rem .7rem .55rem}
+.cdsec .calendar-panel{padding:.25rem .15rem .55rem;max-width:510px;transition:opacity .32s ease,transform .32s ease}
+.cdsec .calendar-panel.calendar-exit{opacity:0;transform:translateY(-5px)}
+.cdsec .calendar-sheet{position:relative;overflow:hidden;box-shadow:none;background:#fff9edb5}
+.cdsec .calendar-day{transition:background .12s ease,color .12s ease;box-shadow:none}
+.cdsec .calendar-day.event-day.active{animation:none;box-shadow:0 0 0 2px #b8857433}
+.cdsec .emma-final-date{background:#fbf3e5;transform:none;transition:opacity .32s ease;}
+.cdsec .emma-final-halo{display:none}
+.cdsec .emma-final-number{font-size:clamp(4.5rem,19vw,6.2rem);text-shadow:none}
+.cdsec .emma-final-month{font-size:clamp(2.1rem,8vw,3rem)}
+.cdsec .emma-final-date.show .emma-final-number,.cdsec .emma-final-date.show .emma-final-month,.cdsec .emma-final-date.show .emma-final-year,.cdsec .emma-final-date.show .emma-final-caption{animation:none}
+.cdsec .countdown-panel.revealed .cd>div{animation:none}
+.cdsec .countdown-panel.revealed{animation:calendar-enter .48s ease both}
+@media(prefers-reduced-motion:reduce){.cdsec .calendar-panel,.cdsec .emma-final-date{transition:none!important}}
+
+
+/* Calendario compacto y voluntario: el invitado decide cuándo abrirlo. */
+#date-stage{overflow-anchor:none}
+#date-stage .calendar-panel{max-width:330px;padding:.3rem .1rem .55rem;animation:none;transition:none;transform-origin:50% 0}
+#date-stage.calendar-running .calendar-panel{animation:none}
+#date-stage .calendar-kicker{font-size:.65rem;margin:0 0 .25rem}
+#date-stage .calendar-date{font-size:clamp(1.9rem,7vw,2.65rem);margin:.2rem 0}
+#date-stage .calendar-year{font-size:.76rem;margin:0 0 .65rem}
+#date-stage .calendar-sheet{padding:.65rem .55rem .5rem;border-radius:15px;background:#fff9edb5}
+#date-stage .calendar-month{font-size:1rem;margin:0 0 .5rem}
+#date-stage .calendar-day{aspect-ratio:auto;height:clamp(23px,7vw,30px);font-size:1rem}
+#date-stage .calendar-week span{font-size:.63rem;padding-bottom:.1rem}
+#date-stage .calendar-status{font-size:.92rem;min-height:1.35em;margin:.3rem 0 0}
+#date-stage .calendar-legend{display:none}
+#date-stage .calendar-progress{margin:.65rem .25rem .3rem}
+#date-stage .calendar-replay{display:inline-flex;align-items:center;justify-content:center;gap:.45rem;border:1px solid #b9a17f;border-radius:40px;padding:.65rem 1rem;text-decoration:none;background:#fff8e8b0;color:#713a31;margin:1rem auto .5rem;font-size:.67rem;transition:background .2s,transform .2s}
+#date-stage .calendar-replay svg{width:17px;height:17px;fill:none;stroke:currentColor;stroke-width:1.4;stroke-linecap:round;stroke-linejoin:round}
+#date-stage .calendar-replay:hover{background:#fff8ed;transform:translateY(-2px)}
+#date-stage .emma-final-date{transition:opacity .45s ease}
+#date-stage .emma-final-number{font-size:clamp(3.3rem,15vw,5rem)}
+#date-stage .emma-final-month{font-size:2.1rem}
+#date-stage .emma-final-caption{font-size:.6rem;margin-top:.55rem}
+#date-stage .calendar-panel.calendar-exit{opacity:1;transform:none}
+#date-stage .countdown-panel.revealed{animation:none}
+@media(prefers-reduced-motion:reduce){#date-stage *{animation:none!important;transition:none!important}}
+
 </style>
 </head>
 <body>
@@ -560,7 +617,7 @@ body.started #flight{opacity:1}
       <div><b id="m">0</b><span>min</span></div>
       <div><b id="s">0</b><span>seg</span></div>
     </div>
-        <button type="button" class="calendar-replay" id="calendar-replay" hidden>Volver a ver el calendario</button>
+        <button type="button" class="calendar-replay" id="calendar-replay" aria-controls="calendar-panel" aria-expanded="false"><svg viewBox="0 0 24 24" aria-hidden="true"><rect x="3" y="5" width="18" height="16" rx="2"/><path d="M7 3v4m10-4v4M3 10h18m-13 4h2m4 0h2m-8 3h2"/></svg><span>Ver calendario</span></button>
         </div>
       </figcaption>
     </figure>
@@ -644,7 +701,7 @@ body.started #flight{opacity:1}
   </section>
 <div class="closing-ornament" aria-hidden="true"><svg class="bot end" viewBox="0 0 360 180" aria-hidden="true"><use href="#botanical"/></svg></div>
 </main>
-<dialog id="emma-calendar-modal" aria-label="Calendario de los XV años de Emma"></dialog>
+
 
 <audio id="aud" loop preload="auto" src="Theme%20of%20Violet%20Evergarden.mp3"></audio>
 <script>
@@ -719,7 +776,7 @@ body.started #flight{opacity:1}
   function drawCalendar(day,phrase){
     var d=new Date(day), y=d.getUTCFullYear(),m=d.getUTCMonth(),key=y+"-"+m;
     if(key!==monthKey){
-      var previousMonth=monthKey;monthKey=key;monthLabel.textContent=months[m]+" "+y;grid.replaceChildren();cells=[];if(previousMonth&&calRunning&&grid.animate){grid.animate([{opacity:.65,transform:"translateX(12px)"},{opacity:1,transform:"none"}],{duration:150,easing:"ease-out"})}
+      var previousMonth=monthKey;monthKey=key;monthLabel.textContent=months[m]+" "+y;grid.replaceChildren();cells=[];
       var offset=(new Date(Date.UTC(y,m,1)).getUTCDay()+6)%7, length=new Date(Date.UTC(y,m+1,0)).getUTCDate();
       for(var i=0;i<42;i++){var el=document.createElement("span"),num=i-offset+1;el.className="calendar-day";
         if(num>=1&&num<=length){el.textContent=num;cells.push({el:el,day:Date.UTC(y,m,num)})}grid.appendChild(el)}
@@ -728,55 +785,64 @@ body.started #flight{opacity:1}
     status.textContent=phrase||d.getUTCDate()+" de "+months[m].toLowerCase()+" de "+y;
     progress.style.width=(openedDay>=eventDay?100:Math.max(0,Math.min(100,(day-openedDay)/(eventDay-openedDay)*100)))+"%";
   }
-  var modal=document.getElementById("emma-calendar-modal"), finalDate=document.getElementById("emma-final-date"), closing=false;
+  var finalDate=document.getElementById("emma-final-date"), closing=false;
   var reduce=window.matchMedia("(prefers-reduced-motion: reduce)").matches;
-  function revealCountdown(){
-    if(closing)return;
-    cancelAnimationFrame(calFrame);clearTimeout(calTimer);calRunning=false;calPlayed=true;
-    if(calendarObserver)calendarObserver.disconnect();
-    var oldHeight=stage.getBoundingClientRect().height;
-    count.hidden=false;count.classList.remove("revealed");replay.hidden=false;
-    stage.classList.remove("calendar-running");
-    function done(){
-      cal.hidden=true;stage.insertBefore(cal,count);stage.style.minHeight="";
-      if(modal.open)modal.close();modal.classList.remove("closing");closing=false;
-      finalDate.classList.remove("show");finalDate.setAttribute("aria-hidden","true");
-      void count.offsetWidth;count.classList.add("revealed");
-    }
-    if(modal.open){closing=true;modal.classList.add("closing");setTimeout(done,reduce?0:650)}else done();
+  // Cambio de tamaño local, sin ventanas emergentes ni saltos de pantalla.
+  function swapCalendar(from,to,change,complete){
+    var height=stage.getBoundingClientRect().height;
+    if(reduce||!stage.animate){change();complete();return;}
+    stage.style.height=height+"px";stage.style.overflow="hidden";
+    var out=from.animate([{opacity:1,transform:"translateY(0) scale(1)"},{opacity:0,transform:"translateY(-5px) scale(.98)"}],{duration:180,easing:"ease-in",fill:"forwards"});
+    out.onfinish=function(){
+      change();out.cancel();stage.style.height="";
+      var endHeight=stage.getBoundingClientRect().height;
+      var resize=stage.animate([{height:height+"px"},{height:endHeight+"px"}],{duration:510,easing:"cubic-bezier(.22,1,.36,1)"});
+      to.animate([{opacity:0,transform:"translateY(9px) scale(.96)"},{opacity:1,transform:"none"}],{duration:520,easing:"cubic-bezier(.22,1,.36,1)",fill:"both"}).onfinish=function(e){e.target.cancel()};
+      resize.onfinish=function(){stage.style.height="";stage.style.overflow="";complete()};
+    };
   }
-  function prepareCalendar(){
-    if(openedDay===null)openedDay=civilDay();
-    if(reduce||typeof modal.showModal!=="function"){revealCountdown();return;}
-    count.hidden=true;cal.hidden=false;stage.classList.add("calendar-running");
-    drawCalendar(Math.min(openedDay,eventDay),openedDay<eventDay?"Hoy · El camino hacia mis XV":openedDay===eventDay?"¡Hoy es el gran día!":"El día de mis XV años");
+  function revealCountdown(){
+    if(closing||!calRunning)return;
+    cancelAnimationFrame(calFrame);clearTimeout(calTimer);
+    closing=true;
+    swapCalendar(cal,count,function(){
+      cal.hidden=true;finalDate.classList.remove("show");finalDate.setAttribute("aria-hidden","true");
+      stage.classList.remove("calendar-running");count.hidden=false;replay.hidden=false;
+      replay.setAttribute("aria-expanded","false");replay.querySelector("span").textContent="Volver a ver el calendario";
+    },function(){calRunning=false;calPlayed=true;closing=false;});
   }
   function playCalendar(){
-    if(calRunning||calPlayed||closing)return;
-    prepareCalendar();if(calPlayed)return;calRunning=true;
-    if(calendarObserver)calendarObserver.disconnect();
-    replay.hidden=true;finalDate.classList.remove("show");finalDate.setAttribute("aria-hidden","true");
-    finalDate.querySelectorAll(".emma-date-particle").forEach(function(p){p.remove()});
-    for(var i=0;i<28;i++){var p=document.createElement("i"),a=i/28*Math.PI*2,r=65+Math.random()*135;p.className="emma-date-particle";p.style.cssText="--x:"+Math.cos(a)*r+"px;--y:"+Math.sin(a)*r+"px;--size:"+(2+Math.random()*4)+"px;--delay:"+(Math.random()*.2)+"s";finalDate.appendChild(p)}
-    stage.style.minHeight=stage.getBoundingClientRect().height+"px";modal.appendChild(cal);modal.showModal();
-    var distance=Math.max(0,Math.round((eventDay-openedDay)/dayMS)),duration=Math.min(1650,Math.max(350,distance*30));
-    function finish(){drawCalendar(eventDay,"¡Llegó el gran día!");calTimer=setTimeout(function(){finalDate.classList.add("show");finalDate.setAttribute("aria-hidden","false");calTimer=setTimeout(revealCountdown,950)},180)}
-    calTimer=setTimeout(function(){
-      if(!distance){finish();return;}
-      var start=performance.now(),last=-1;
-      function frame(now){if(!calRunning||closing)return;var pct=Math.min(1,(now-start)/duration),step=Math.floor((1-Math.pow(1-pct,1.8))*distance);
-        if(step!==last){last=step;drawCalendar(openedDay+step*dayMS)}
-        if(pct<1)calFrame=requestAnimationFrame(frame);else finish();
-      }calFrame=requestAnimationFrame(frame);
-    },400);
+    if(calRunning||closing)return;
+    if(openedDay===null)openedDay=civilDay();
+    calRunning=true;closing=true;
+    finalDate.classList.remove("show");finalDate.setAttribute("aria-hidden","true");
+    var startDay=Math.min(openedDay,eventDay),distance=Math.max(0,Math.round((eventDay-startDay)/dayMS));
+    drawCalendar(startDay,openedDay<eventDay?"Hoy · El camino hacia mis XV":"Mis XV años");
+    swapCalendar(count,cal,function(){
+      count.hidden=true;cal.hidden=false;stage.classList.add("calendar-running");replay.setAttribute("aria-expanded","true");
+    },function(){
+      closing=false;
+      if(reduce){drawCalendar(eventDay,"24 de abril · Mis XV años");return;}
+      var duration=Math.min(1800,Math.max(400,distance*35));
+      function finish(){
+        drawCalendar(eventDay,"24 de abril · Mis XV años");
+        calTimer=setTimeout(function(){finalDate.classList.add("show");finalDate.setAttribute("aria-hidden","false");calTimer=setTimeout(revealCountdown,900)},200);
+      }
+      calTimer=setTimeout(function(){
+        if(!distance){finish();return;}
+        var start=performance.now(),last=-1,lastPaint=0;
+        function frame(now){
+          if(!calRunning||closing)return;
+          var pct=Math.min(1,(now-start)/duration);
+          if(now-lastPaint>=45||pct===1){lastPaint=now;var step=Math.floor((1-Math.pow(1-pct,1.4))*distance);if(step!==last){last=step;drawCalendar(startDay+step*dayMS)}}
+          if(pct<1)calFrame=requestAnimationFrame(frame);else finish();
+        }calFrame=requestAnimationFrame(frame);
+      },300);
+    });
   }
   document.getElementById("calendar-skip").addEventListener("click",revealCountdown);
-  modal.addEventListener("cancel",function(e){e.preventDefault();revealCountdown()});
-  replay.addEventListener("click",function(){if(closing||calRunning)return;calPlayed=false;playCalendar()});
-  var calendarObserver=new IntersectionObserver(function(entries){entries.forEach(function(e){if(e.isIntersecting&&document.body.classList.contains("started"))playCalendar()})},{threshold:.18});
-  calendarObserver.observe(cal);
-  function onInvitationOpened(){if(openedDay===null)openedDay=civilDay();prepareCalendar();var r=cal.getBoundingClientRect();if(r.height&&r.top<innerHeight&&r.bottom>0)playCalendar()}
-
+  replay.addEventListener("click",playCalendar);
+  function onInvitationOpened(){if(openedDay===null)openedDay=civilDay();}
 
   var aud=document.getElementById("aud"),playing=false,mus=document.getElementById("mus");
   function syncMusic(){playing=!aud.paused&&!aud.ended;mus.style.opacity=playing?1:.45;mus.setAttribute("aria-label",playing?"Pausar música":"Activar música");}
