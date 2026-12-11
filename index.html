@@ -479,7 +479,7 @@ body.started #flight{opacity:1}
 @media(prefers-reduced-motion:reduce){.cdsec .calendar-panel,.cdsec .emma-final-date{transition:none!important}}
 
 
-/* Calendario compacto y voluntario: el invitado decide cuándo abrirlo. */
+/* Calendario compacto: se reproduce una vez al entrar en la sección. */
 #date-stage{overflow-anchor:none}
 #date-stage .calendar-panel{max-width:330px;padding:.3rem .1rem .55rem;animation:none;transition:none;transform-origin:50% 0}
 #date-stage.calendar-running .calendar-panel{animation:none}
@@ -792,12 +792,12 @@ body.started #flight{opacity:1}
     var height=stage.getBoundingClientRect().height;
     if(reduce||!stage.animate){change();complete();return;}
     stage.style.height=height+"px";stage.style.overflow="hidden";
-    var out=from.animate([{opacity:1,transform:"translateY(0) scale(1)"},{opacity:0,transform:"translateY(-5px) scale(.98)"}],{duration:180,easing:"ease-in",fill:"forwards"});
+    var out=from.animate([{opacity:1,transform:"translateY(0) scale(1)"},{opacity:0,transform:"translateY(-5px) scale(.98)"}],{duration:120,easing:"ease-in",fill:"forwards"});
     out.onfinish=function(){
       change();out.cancel();stage.style.height="";
       var endHeight=stage.getBoundingClientRect().height;
-      var resize=stage.animate([{height:height+"px"},{height:endHeight+"px"}],{duration:510,easing:"cubic-bezier(.22,1,.36,1)"});
-      to.animate([{opacity:0,transform:"translateY(9px) scale(.96)"},{opacity:1,transform:"none"}],{duration:520,easing:"cubic-bezier(.22,1,.36,1)",fill:"both"}).onfinish=function(e){e.target.cancel()};
+      var resize=stage.animate([{height:height+"px"},{height:endHeight+"px"}],{duration:380,easing:"cubic-bezier(.22,1,.36,1)"});
+      to.animate([{opacity:0,transform:"translateY(9px) scale(.96)"},{opacity:1,transform:"none"}],{duration:380,easing:"cubic-bezier(.22,1,.36,1)",fill:"both"}).onfinish=function(e){e.target.cancel()};
       resize.onfinish=function(){stage.style.height="";stage.style.overflow="";complete()};
     };
   }
@@ -813,6 +813,7 @@ body.started #flight{opacity:1}
   }
   function playCalendar(){
     if(calRunning||closing)return;
+    if(autoCalendarObserver)autoCalendarObserver.disconnect();
     if(openedDay===null)openedDay=civilDay();
     calRunning=true;closing=true;
     finalDate.classList.remove("show");finalDate.setAttribute("aria-hidden","true");
@@ -823,13 +824,13 @@ body.started #flight{opacity:1}
     },function(){
       closing=false;
       if(reduce){drawCalendar(eventDay,"24 de abril · Mis XV años");return;}
-      var duration=Math.min(1800,Math.max(400,distance*35));
+      var duration=1300;
       function finish(){
         drawCalendar(eventDay,"24 de abril · Mis XV años");
-        calTimer=setTimeout(function(){finalDate.classList.add("show");finalDate.setAttribute("aria-hidden","false");calTimer=setTimeout(revealCountdown,900)},200);
+        finalDate.classList.add("show");finalDate.setAttribute("aria-hidden","false");calTimer=setTimeout(revealCountdown,550);
       }
       calTimer=setTimeout(function(){
-        if(!distance){finish();return;}
+        if(!distance){calTimer=setTimeout(finish,duration);return;}
         var start=performance.now(),last=-1,lastPaint=0;
         function frame(now){
           if(!calRunning||closing)return;
@@ -837,12 +838,25 @@ body.started #flight{opacity:1}
           if(now-lastPaint>=45||pct===1){lastPaint=now;var step=Math.floor((1-Math.pow(1-pct,1.4))*distance);if(step!==last){last=step;drawCalendar(startDay+step*dayMS)}}
           if(pct<1)calFrame=requestAnimationFrame(frame);else finish();
         }calFrame=requestAnimationFrame(frame);
-      },300);
+      },150);
     });
   }
   document.getElementById("calendar-skip").addEventListener("click",revealCountdown);
   replay.addEventListener("click",playCalendar);
-  function onInvitationOpened(){if(openedDay===null)openedDay=civilDay();}
+  // Reproducción automática una sola vez, al entrar en la sección.
+  var autoCalendarObserver=null;
+  function onInvitationOpened(){
+    if(openedDay===null)openedDay=civilDay();
+    if(reduce||calPlayed||calRunning||!window.IntersectionObserver)return;
+    autoCalendarObserver=new IntersectionObserver(function(entries){
+      entries.forEach(function(entry){
+        if(entry.isIntersecting && entry.intersectionRatio>=.35 && !calPlayed && !calRunning && document.body.classList.contains("started")){
+          autoCalendarObserver.disconnect();playCalendar();
+        }
+      });
+    },{threshold:.35});
+    autoCalendarObserver.observe(stage);
+  }
 
   var aud=document.getElementById("aud"),playing=false,mus=document.getElementById("mus");
   function syncMusic(){playing=!aud.paused&&!aud.ended;mus.style.opacity=playing?1:.45;mus.setAttribute("aria-label",playing?"Pausar música":"Activar música");}
