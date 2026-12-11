@@ -504,6 +504,31 @@ body.started #flight{opacity:1}
 #date-stage .countdown-panel.revealed{animation:none}
 @media(prefers-reduced-motion:reduce){#date-stage *{animation:none!important;transition:none!important}}
 
+
+/* Apertura fotográfica: retrato que emerge del sobre y respira. */
+html.emma-intro-lock,html.emma-intro-lock body{overflow:hidden;overscroll-behavior:none}
+#emma-photo-intro{position:fixed;inset:0;z-index:120;display:grid;place-items:center;pointer-events:auto;overflow:hidden;isolation:isolate;opacity:1}
+#emma-photo-intro .intro-atmosphere{position:absolute;inset:0;overflow:hidden;background:#eee4d5;opacity:0;animation:emmaAtmosphereIn 1.15s cubic-bezier(.22,.61,.36,1) both;z-index:-1}
+#emma-photo-intro .intro-photo-back{position:absolute;inset:-35px;width:calc(100% + 70px);height:calc(100% + 70px);object-fit:cover;object-position:50% 34%;filter:blur(32px) saturate(.72);opacity:.36}
+#emma-photo-intro .intro-atmosphere:after{content:"";position:absolute;inset:0;background:radial-gradient(ellipse at center,#fbf4e740 15%,#f3e8d8a0 75%,#e9ddcbcc 100%)}
+#emma-photo-intro .intro-portrait{position:relative;width:min(91vw,570px,69vh);height:min(80vh,140vw,735px);height:min(80svh,140vw,735px);padding:5px;border:1px solid #cbb292;border-radius:30px;background:#fcf5e8;box-shadow:0 24px 75px #4d342c42,0 3px 12px #5d42331c;transform-origin:center;overflow:hidden;opacity:0;animation:emmaPortraitBreath 4.45s cubic-bezier(.4,0,.2,1) both;will-change:transform,opacity}
+#emma-photo-intro .intro-photo-window{position:relative;width:100%;height:100%;overflow:hidden;border-radius:24px;background:#eee4d5}
+#emma-photo-intro .intro-photo-main{display:block;width:100%;height:100%;object-fit:cover;object-position:50% 34%;animation:emmaInnerBreath 4.45s cubic-bezier(.4,0,.2,1) both;will-change:transform}
+#emma-photo-intro.leaving .intro-atmosphere{animation:emmaAtmosphereOut 1.75s cubic-bezier(.45,0,.25,1) both}
+@keyframes emmaAtmosphereIn{from{opacity:0}to{opacity:1}}
+@keyframes emmaAtmosphereOut{from{opacity:1}to{opacity:0}}
+@keyframes emmaPortraitBreath{
+  0%{transform:translate(var(--origin-x,0px),var(--origin-y,80px)) scale(.23);opacity:0;border-radius:18px}
+  12%{opacity:1}
+  29%{transform:translate(0,0) scale(1.035);opacity:1;border-radius:30px;animation-timing-function:cubic-bezier(.37,0,.3,1)}
+  56%{transform:translate(0,0) scale(1);opacity:1}
+  69%{transform:translate(0,0) scale(.99);opacity:1}
+  100%{transform:translate(0,-12px) scale(.94);opacity:0}
+}
+@keyframes emmaInnerBreath{0%{transform:scale(1.14)}29%{transform:scale(1.065)}69%{transform:scale(1.005)}100%{transform:scale(1)}}
+@media(min-aspect-ratio:4/5){#emma-photo-intro .intro-portrait{height:min(82vh,735px);width:auto;aspect-ratio:712/907}#emma-photo-intro .intro-photo-main{object-fit:contain;object-position:center}}
+@media(prefers-reduced-motion:reduce){#emma-photo-intro,#emma-photo-intro *{animation:none!important;transition:none!important}}
+
 </style>
 </head>
 <body>
@@ -823,8 +848,10 @@ body.started #flight{opacity:1}
       count.hidden=true;cal.hidden=false;stage.classList.add("calendar-running");replay.setAttribute("aria-expanded","true");
     },function(){
       closing=false;
-      if(reduce){drawCalendar(eventDay,"24 de abril · Mis XV años");return;}
-      var duration=1300;
+      if(reduce){drawCalendar(eventDay,"24 de abril · Mis XV años");revealCountdown();return;}
+      // El recorrido se ajusta a los días pendientes: 5.5 s totales a partir de 120 días.
+      // Dos transiciones de 500 ms + 150 ms de pausa + 550 ms de fecha final.
+      var total=2200+3300*Math.min(1,distance/120), duration=Math.round(total-1700);
       function finish(){
         drawCalendar(eventDay,"24 de abril · Mis XV años");
         finalDate.classList.add("show");finalDate.setAttribute("aria-hidden","false");calTimer=setTimeout(revealCountdown,550);
@@ -864,36 +891,51 @@ body.started #flight{opacity:1}
   function pause(){aud.pause();syncMusic();}
   aud.addEventListener("playing",syncMusic);aud.addEventListener("pause",syncMusic);aud.addEventListener("error",syncMusic);
   mus.addEventListener("click",function(){playing?pause():play();});
-  function burst(){
-    if(!Element.prototype.animate||window.matchMedia("(prefers-reduced-motion: reduce)").matches)return;
-    var r=envEl.getBoundingClientRect(),ox=r.left+r.width/2,oy=r.top+r.height*.42,W=window.innerWidth,H=window.innerHeight,
-        box=document.createElement("div");
-    box.id="bfly";box.setAttribute("aria-hidden","true");document.body.appendChild(box);
-    var n=16,left=n;
-    for(var i=0;i<n;i++){(function(i){
-      var sz=22+Math.random()*26,el=document.createElement("div"),
-          a=-Math.PI/2+(Math.random()-.5)*2.7,d=Math.max(W,H)*(.55+Math.random()*.55),
-          mx=ox+Math.cos(a)*d*.45+(Math.random()-.5)*80,my=oy+Math.sin(a)*d*.45-20,
-          ex=ox+Math.cos(a)*d*1.1+(Math.random()-.5)*120,ey=oy+Math.sin(a)*d*1.1-60,
-          rot=function(x1,y1,x2,y2){return Math.atan2(y2-y1,x2-x1)*180/Math.PI+90},
-          t=function(x,y,rz,sc){return "translate("+(x-sz/2)+"px,"+(y-sz*.375)+"px) rotate("+rz+"deg) scale("+sc+")"};
-      el.className="b";
-      el.innerHTML='<svg viewBox="0 0 64 48" style="width:'+sz+'px;height:'+(sz*.75)+'px;animation-duration:'+(.16+Math.random()*.14).toFixed(2)+'s"><use href="#bf"/></svg>';
-      box.appendChild(el);
-      var an=el.animate([
-        {transform:t(ox,oy,rot(ox,oy,mx,my),.2),opacity:0,offset:0},
-        {transform:t(ox+(mx-ox)*.2,oy+(my-oy)*.2,rot(ox,oy,mx,my),.7),opacity:1,offset:.08},
-        {transform:t(mx,my,rot(ox,oy,ex,ey)+(Math.random()-.5)*50,1),opacity:1,offset:.45},
-        {transform:t(ex,ey,rot(mx,my,ex,ey),1),opacity:0,offset:1}
-      ],{duration:4200+Math.random()*2600,delay:650+i*130,easing:"ease-out",fill:"both"});
-      an.onfinish=function(){el.remove();if(--left===0)box.remove()};
-    })(i)}
-  }
+  // Foto original de Emma: reutiliza la misma imagen incorporada en la cuenta regresiva.
+  // No se solicita un archivo adicional ni se modifica la fotografía.
   var envEl=document.getElementById("openBtn"),done=false;
+  var introPhoto=document.querySelector(".cdsec .cdph > img");
+  var photoOverlay=document.createElement("div");
+  photoOverlay.id="emma-photo-intro";
+  photoOverlay.setAttribute("aria-hidden","true");
+  var photoBack=document.createElement("img"),photoMain=document.createElement("img");
+  var atmosphere=document.createElement("div"),portrait=document.createElement("div"),photoWindow=document.createElement("div");
+  atmosphere.className="intro-atmosphere";portrait.className="intro-portrait";photoWindow.className="intro-photo-window";
+  photoBack.className="intro-photo-back";photoMain.className="intro-photo-main";
+  photoBack.alt="";photoMain.alt="";
+  atmosphere.appendChild(photoBack);photoWindow.appendChild(photoMain);portrait.appendChild(photoWindow);
+  photoOverlay.appendChild(atmosphere);photoOverlay.appendChild(portrait);
+  if(introPhoto){photoMain.src=photoBack.src=introPhoto.src;}
+  function revealInvitation(){
+    document.getElementById("open").classList.add("go");
+    document.body.classList.add("started");
+    mus.style.display="block";
+  }
+  function finishIntro(){
+    photoOverlay.remove();
+    document.documentElement.classList.remove("emma-intro-lock");
+    onInvitationOpened();
+  }
   envEl.addEventListener("click",function(){
     if(done)return;done=true;openedDay=civilDay();
-    envEl.classList.add("opened");burst();document.getElementById("open").classList.add("op");mus.style.display="block";play();
-    setTimeout(function(){document.getElementById("open").classList.add("go");document.body.classList.add("started");onInvitationOpened();},2300);
+    envEl.classList.add("opened");
+    document.getElementById("open").classList.add("op");
+    play();
+    if(reduce||!introPhoto){revealInvitation();finishIntro();return;}
+    document.documentElement.classList.add("emma-intro-lock");
+    // El retrato surge desde el centro de la carta, no desde un corte a pantalla completa.
+    setTimeout(function(){
+      if(!photoMain.complete||!photoMain.naturalWidth){revealInvitation();finishIntro();return;}
+      var letter=envEl.querySelector(".lt")||envEl;
+      var rect=letter.getBoundingClientRect();
+      photoOverlay.style.setProperty("--origin-x",(rect.left+rect.width/2-window.innerWidth/2)+"px");
+      photoOverlay.style.setProperty("--origin-y",(rect.top+rect.height/2-window.innerHeight/2)+"px");
+      document.body.appendChild(photoOverlay);
+      // La portada comienza sus propias animaciones mientras el retrato respira.
+      setTimeout(revealInvitation,1650);
+      setTimeout(function(){photoOverlay.classList.add("leaving");},2700);
+      setTimeout(finishIntro,4500);
+    },700);
   });
 })();
 </script>
