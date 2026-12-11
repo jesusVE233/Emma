@@ -505,29 +505,18 @@ body.started #flight{opacity:1}
 @media(prefers-reduced-motion:reduce){#date-stage *{animation:none!important;transition:none!important}}
 
 
-/* Apertura fotográfica: retrato que emerge del sobre y respira. */
+/* Apertura fotográfica continua: la imagen sale de la boca del sobre. */
 html.emma-intro-lock,html.emma-intro-lock body{overflow:hidden;overscroll-behavior:none}
-#emma-photo-intro{position:fixed;inset:0;z-index:120;display:grid;place-items:center;pointer-events:auto;overflow:hidden;isolation:isolate;opacity:1}
-#emma-photo-intro .intro-atmosphere{position:absolute;inset:0;overflow:hidden;background:#eee4d5;opacity:0;animation:emmaAtmosphereIn 1.15s cubic-bezier(.22,.61,.36,1) both;z-index:-1}
-#emma-photo-intro .intro-photo-back{position:absolute;inset:-35px;width:calc(100% + 70px);height:calc(100% + 70px);object-fit:cover;object-position:50% 34%;filter:blur(32px) saturate(.72);opacity:.36}
+#open.photo-opening .lt{visibility:hidden;transition:none}
+#emma-photo-intro{position:fixed;inset:0;z-index:120;pointer-events:auto;overflow:hidden;isolation:isolate}
+#emma-photo-intro .intro-atmosphere{position:absolute;inset:0;overflow:hidden;background:#eee4d5;opacity:0}
+#emma-photo-intro .intro-photo-back{position:absolute;inset:-35px;width:calc(100% + 70px);height:calc(100% + 70px);object-fit:cover;object-position:50% 34%;filter:blur(28px) saturate(.72);opacity:.36}
 #emma-photo-intro .intro-atmosphere:after{content:"";position:absolute;inset:0;background:radial-gradient(ellipse at center,#fbf4e740 15%,#f3e8d8a0 75%,#e9ddcbcc 100%)}
-#emma-photo-intro .intro-portrait{position:relative;width:min(91vw,570px,69vh);height:min(80vh,140vw,735px);height:min(80svh,140vw,735px);padding:5px;border:1px solid #cbb292;border-radius:30px;background:#fcf5e8;box-shadow:0 24px 75px #4d342c42,0 3px 12px #5d42331c;transform-origin:center;overflow:hidden;opacity:0;animation:emmaPortraitBreath 4.45s cubic-bezier(.4,0,.2,1) both;will-change:transform,opacity}
+#emma-photo-intro .intro-photo-stage{position:absolute;inset:0;overflow:hidden}
+#emma-photo-intro .intro-portrait{position:absolute;left:50%;top:50%;width:var(--portrait-w);height:var(--portrait-h);margin-left:calc(var(--portrait-w) / -2);margin-top:calc(var(--portrait-h) / -2);padding:5px;border:1px solid #cbb292;border-radius:30px;background:#fcf5e8;box-shadow:0 24px 75px #4d342c42,0 3px 12px #5d42331c;transform-origin:center;overflow:hidden;will-change:transform,opacity}
 #emma-photo-intro .intro-photo-window{position:relative;width:100%;height:100%;overflow:hidden;border-radius:24px;background:#eee4d5}
-#emma-photo-intro .intro-photo-main{display:block;width:100%;height:100%;object-fit:cover;object-position:50% 34%;animation:emmaInnerBreath 4.45s cubic-bezier(.4,0,.2,1) both;will-change:transform}
-#emma-photo-intro.leaving .intro-atmosphere{animation:emmaAtmosphereOut 1.75s cubic-bezier(.45,0,.25,1) both}
-@keyframes emmaAtmosphereIn{from{opacity:0}to{opacity:1}}
-@keyframes emmaAtmosphereOut{from{opacity:1}to{opacity:0}}
-@keyframes emmaPortraitBreath{
-  0%{transform:translate(var(--origin-x,0px),var(--origin-y,80px)) scale(.23);opacity:0;border-radius:18px}
-  12%{opacity:1}
-  29%{transform:translate(0,0) scale(1.035);opacity:1;border-radius:30px;animation-timing-function:cubic-bezier(.37,0,.3,1)}
-  56%{transform:translate(0,0) scale(1);opacity:1}
-  69%{transform:translate(0,0) scale(.99);opacity:1}
-  100%{transform:translate(0,-12px) scale(.94);opacity:0}
-}
-@keyframes emmaInnerBreath{0%{transform:scale(1.14)}29%{transform:scale(1.065)}69%{transform:scale(1.005)}100%{transform:scale(1)}}
-@media(min-aspect-ratio:4/5){#emma-photo-intro .intro-portrait{height:min(82vh,735px);width:auto;aspect-ratio:712/907}#emma-photo-intro .intro-photo-main{object-fit:contain;object-position:center}}
-@media(prefers-reduced-motion:reduce){#emma-photo-intro,#emma-photo-intro *{animation:none!important;transition:none!important}}
+#emma-photo-intro .intro-photo-main{display:block;width:100%;height:100%;object-fit:cover;object-position:50% 34%}
+@media(prefers-reduced-motion:reduce){#emma-photo-intro{display:none!important}}
 
 </style>
 </head>
@@ -894,20 +883,21 @@ html.emma-intro-lock,html.emma-intro-lock body{overflow:hidden;overscroll-behavi
   // Foto original de Emma: reutiliza la misma imagen incorporada en la cuenta regresiva.
   // No se solicita un archivo adicional ni se modifica la fotografía.
   var envEl=document.getElementById("openBtn"),done=false;
+  var openScreen=document.getElementById("open");
   var introPhoto=document.querySelector(".cdsec .cdph > img");
   var photoOverlay=document.createElement("div");
   photoOverlay.id="emma-photo-intro";
   photoOverlay.setAttribute("aria-hidden","true");
   var photoBack=document.createElement("img"),photoMain=document.createElement("img");
-  var atmosphere=document.createElement("div"),portrait=document.createElement("div"),photoWindow=document.createElement("div");
-  atmosphere.className="intro-atmosphere";portrait.className="intro-portrait";photoWindow.className="intro-photo-window";
+  var atmosphere=document.createElement("div"),portrait=document.createElement("div"),photoWindow=document.createElement("div"),photoStage=document.createElement("div");
+  atmosphere.className="intro-atmosphere";portrait.className="intro-portrait";photoWindow.className="intro-photo-window";photoStage.className="intro-photo-stage";
   photoBack.className="intro-photo-back";photoMain.className="intro-photo-main";
   photoBack.alt="";photoMain.alt="";
-  atmosphere.appendChild(photoBack);photoWindow.appendChild(photoMain);portrait.appendChild(photoWindow);
-  photoOverlay.appendChild(atmosphere);photoOverlay.appendChild(portrait);
+  atmosphere.appendChild(photoBack);photoWindow.appendChild(photoMain);portrait.appendChild(photoWindow);photoStage.appendChild(portrait);
+  photoOverlay.appendChild(atmosphere);photoOverlay.appendChild(photoStage);
   if(introPhoto){photoMain.src=photoBack.src=introPhoto.src;}
   function revealInvitation(){
-    document.getElementById("open").classList.add("go");
+    openScreen.classList.add("go");
     document.body.classList.add("started");
     mus.style.display="block";
   }
@@ -916,26 +906,67 @@ html.emma-intro-lock,html.emma-intro-lock body{overflow:hidden;overscroll-behavi
     document.documentElement.classList.remove("emma-intro-lock");
     onInvitationOpened();
   }
+  function runPhotoIntro(){
+    if(!photoMain.complete||!photoMain.naturalWidth){revealInvitation();finishIntro();return;}
+    var rect=envEl.getBoundingClientRect();
+    var vw=window.innerWidth,vh=window.innerHeight;
+    var ratio=photoMain.naturalWidth/photoMain.naturalHeight;
+    var w=Math.min(vw*.91,570,vh*.85*ratio),h=w/ratio;
+    var mouth=Math.max(0,rect.top+2),ox=rect.left+rect.width/2-vw/2;
+    // El retrato comienza oculto debajo del borde superior del sobre.
+    var smallH=Math.min(rect.height*.78,Math.max(30,mouth*.78),h*.34);
+    var startScale=smallH/h,exitScale=startScale*1.12;
+    var startY=mouth+smallH/2-vh/2;
+    var liftedY=mouth-smallH*1.12/2-3-vh/2;
+    var peakScale=1.025;
+    photoOverlay.style.setProperty("--portrait-w",w+"px");
+    photoOverlay.style.setProperty("--portrait-h",h+"px");
+    photoStage.style.clipPath="inset(0 0 "+Math.max(0,vh-mouth)+"px 0)";
+    portrait.style.transform="translate3d("+ox+"px,"+startY+"px,0) scale("+startScale+")";
+    document.body.appendChild(photoOverlay);
+    var riseTime=820,zoomTime=1060,outTime=1450,total=riseTime+zoomTime+outTime;
+    var revealed=false,started=null;
+    function mix(a,b,t){return a+(b-a)*t;}
+    function clamp(t){return Math.max(0,Math.min(1,t));}
+    function smooth(t){return t*t*(3-2*t);}
+    function frame(now){
+      if(started===null)started=now;
+      var elapsed=now-started,x,y,k,alpha=1,back=0;
+      if(elapsed<riseTime){
+        var p=clamp(elapsed/riseTime),e=p*p*(2-p);
+        x=ox;y=mix(startY,liftedY,e);k=mix(startScale,exitScale,e);
+        // El borde del sobre oculta físicamente la parte inferior de la foto.
+      }else if(elapsed<riseTime+zoomTime){
+        photoStage.style.clipPath="none";
+        var p=clamp((elapsed-riseTime)/zoomTime),e=1-Math.pow(1-p,2.5);
+        x=mix(ox,0,e);y=mix(liftedY,0,e);k=mix(exitScale,peakScale,e);
+        back=smooth(p);
+        if(p>.42&&!revealed){revealed=true;revealInvitation();}
+      }else{
+        photoStage.style.clipPath="none";
+        if(!revealed){revealed=true;revealInvitation();}
+        var p=clamp((elapsed-riseTime-zoomTime)/outTime),e=smooth(p);
+        // Sin tramo inmóvil: el alejamiento y la pérdida de opacidad comienzan juntos.
+        x=0;y=mix(0,-18,e);k=mix(peakScale,.82,e);
+        alpha=1-p;back=1-e;
+      }
+      portrait.style.transform="translate3d("+x+"px,"+y+"px,0) scale("+k+")";
+      portrait.style.opacity=alpha;
+      atmosphere.style.opacity=back;
+      if(elapsed<total){requestAnimationFrame(frame);}else{finishIntro();}
+    }
+    requestAnimationFrame(frame);
+  }
   envEl.addEventListener("click",function(){
     if(done)return;done=true;openedDay=civilDay();
     envEl.classList.add("opened");
-    document.getElementById("open").classList.add("op");
+    openScreen.classList.add("op");
     play();
     if(reduce||!introPhoto){revealInvitation();finishIntro();return;}
     document.documentElement.classList.add("emma-intro-lock");
-    // El retrato surge desde el centro de la carta, no desde un corte a pantalla completa.
-    setTimeout(function(){
-      if(!photoMain.complete||!photoMain.naturalWidth){revealInvitation();finishIntro();return;}
-      var letter=envEl.querySelector(".lt")||envEl;
-      var rect=letter.getBoundingClientRect();
-      photoOverlay.style.setProperty("--origin-x",(rect.left+rect.width/2-window.innerWidth/2)+"px");
-      photoOverlay.style.setProperty("--origin-y",(rect.top+rect.height/2-window.innerHeight/2)+"px");
-      document.body.appendChild(photoOverlay);
-      // La portada comienza sus propias animaciones mientras el retrato respira.
-      setTimeout(revealInvitation,1650);
-      setTimeout(function(){photoOverlay.classList.add("leaving");},2700);
-      setTimeout(finishIntro,4500);
-    },700);
+    openScreen.classList.add("photo-opening");
+    // La solapa se abre antes de que el retrato empiece a salir.
+    setTimeout(runPhotoIntro,370);
   });
 })();
 </script>
