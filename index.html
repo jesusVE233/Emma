@@ -518,6 +518,19 @@ html.emma-intro-lock,html.emma-intro-lock body{overflow:hidden;overscroll-behavi
 #emma-photo-intro .intro-photo-main{display:block;width:100%;height:100%;object-fit:cover;object-position:50% 34%}
 @media(prefers-reduced-motion:reduce){#emma-photo-intro{display:none!important}}
 
+
+/* Pensamiento elegido por Emma: sin tarjeta, integrado al fondo. */
+section.emma-thought{padding:2.1rem 0 2.5rem}
+.emma-thought .thought-ornament{color:var(--pink);max-width:220px;margin:0 auto 1.45rem}
+.emma-thought .thought-ornament .bf{width:28px;height:21px;flex:none}
+.emma-thought figure{margin:0 auto;max-width:470px}
+.emma-thought blockquote{margin:0;color:var(--silver);font-family:"Cormorant Garamond",Georgia,serif;font-style:italic;font-weight:400;font-size:clamp(1.45rem,5.8vw,2.15rem);line-height:1.3;text-wrap:balance}
+.emma-thought blockquote span{display:block}
+.emma-thought figcaption{margin:1.25rem 0 0;color:var(--ink);font-family:"Cinzel",Georgia,serif;font-size:.7rem;font-weight:500;letter-spacing:.18em;opacity:.85}
+.js .emma-thought [data-a=up]{transform:translateY(12px);transition-duration:.8s;transition-timing-function:cubic-bezier(.2,.7,.2,1)}
+.js .emma-thought [data-a].in{transform:none}
+@media(prefers-reduced-motion:reduce){.js .emma-thought [data-a]{opacity:1;transform:none;transition:none}}
+
 </style>
 </head>
 <body>
@@ -577,6 +590,18 @@ html.emma-intro-lock,html.emma-intro-lock body{overflow:hidden;overscroll-behavi
     <p class="last">Pardo Romo</p>
     <p class="date">Sábado, 24 de abril de 2027</p>
     <p class="hint">Desliza para ver los detalles ↓</p>
+  </section>
+
+  <section class="emma-thought" aria-label="Pensamiento elegido por Emma">
+    <div class="sep thought-ornament" aria-hidden="true"><svg class="bf" viewBox="0 0 64 48"><use href="#bs"/></svg></div>
+    <figure>
+      <blockquote>
+        <span data-a="up" style="--d:0s">«¿Y ya con qué voy a soñar,</span>
+        <span data-a="up" style="--d:.14s">cuando he sido tan feliz</span>
+        <span data-a="up" style="--d:.28s">despierto?»</span>
+      </blockquote>
+      <figcaption data-a="up" style="--d:.42s">— Dostoyevski</figcaption>
+    </figure>
   </section>
 
   <section class="carta">
